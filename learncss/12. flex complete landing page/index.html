@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Practice responsive Flexbox landing page for the fictional product Northstar Flow.">
+  <title>Northstar Flow (Practice Landing Page) — CSS Lesson 12</title>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-lesson-id="css-12">
+  <div class="course-bar">
+    <a href="../../index.html">Course Hub</a>
+    <div class="course-bar-links">
+      <a href="../11.%20flexbox/index.html">Prev: 11. Flexbox</a>
+      <button type="button" class="bar-btn" data-mark-done aria-pressed="false">Mark complete</button>
+    </div>
+  </div>
+
+  <div class="practice-banner" role="status">
+    Practice Flexbox landing page using an original fictional brand (<strong>Northstar Flow</strong>) — not affiliated with any real company. Layout exercise adapted from Coding Shuttle tutorials.
+  </div>
+
+  <header class="site-header container">
+    <a class="nf-brand" href="#top">
+      <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="7" fill="#1D4ED8"/>
+        <path d="M16 6L19 13L26 16L19 19L16 26L13 19L6 16L13 13Z" fill="#FDE68A"/>
+      </svg>
+      <span>Northstar Flow</span>
+    </a>
+    <nav class="nf-nav" aria-label="Landing page sections">
+      <a href="#workflows">Workflows</a>
+      <a href="#features">Features</a>
+      <a href="#demo-cta" class="nf-cta-outline">Request Demo</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero container">
+      <div class="hero-copy">
+        <p class="eyebrow">Flexbox Layout Exercise · Fictional Product</p>
+        <h1>Turn scattered study feedback into clear weekly plans.</h1>
+        <p>Northstar Flow is a fictional demo concept used to practice responsive Flexbox alignment, two-column alternating sections, and card rows using the existing illustration assets.</p>
+        <div class="hero-actions">
+          <a href="#features" class="nf-btn-primary">Explore Features</a>
+          <a href="#workflows" class="nf-btn-ghost">See Workflows</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="assets/asset%202.png" alt="Illustration of teammates reviewing design prototypes on a screen">
+      </div>
+    </section>
+
+    <section class="strip">
+      <div class="container strip-inner">
+        <span class="strip-label">Example teams (fictional):</span>
+        <ul class="team-pills">
+          <li>Draftline Lab</li>
+          <li>Harbor Study Co.</li>
+          <li>Paperkite UI</li>
+          <li>Fieldnote Docs</li>
+          <li>Bridgeway Club</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="features" class="features container">
+      <div class="section-head">
+        <h2>Built to demonstrate repeating Flexbox cards</h2>
+        <p>Six flexible cards wrap smoothly from 3 columns on desktop to 1 column on 375px screens.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <img src="assets/asset%2011.svg" alt="" width="44" height="44">
+          <h3>Prototype Notes</h3>
+          <p>Group visual comments beside the screen they reference so fixes stay easy to trace.</p>
+        </article>
+        <article class="feature-card">
+          <img src="assets/asset%2013.svg" alt="" width="44" height="44">
+          <h3>Flow Checks</h3>
+          <p>Verify navigation paths on paper before writing complex backend routes.</p>
+        </article>
+        <article class="feature-card">
+          <img src="assets/asset%2014.svg" alt="" width="44" height="44">
+          <h3>Quick Polls</h3>
+          <p>Compare two heading drafts with simple side-by-side labels and clear results.</p>
+        </article>
+        <article class="feature-card">
+          <img src="assets/asset%2015.svg" alt="" width="44" height="44">
+          <h3>Reading Order</h3>
+          <p>Test whether headings, buttons, and helper text scan logically on narrow viewports.</p>
+        </article>
+        <article class="feature-card">
+          <img src="assets/asset%2016.svg" alt="" width="44" height="44">
+          <h3>Design Tokens</h3>
+          <p>Reuse spacing, type scale, and color roles from one shared CSS custom property block.</p>
+        </article>
+        <article class="feature-card">
+          <img src="assets/asset%2017.svg" alt="" width="44" height="44">
+          <h3>Review Checklists</h3>
+          <p>Catch contrast, alt text, and broken link issues before merging a practice project.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="workflows" class="workflows container">
+      <div class="workflow-row">
+        <div class="wf-img">
+          <img src="assets/asset%2018.png" alt="Illustration of a designer sketching UI cards above a laptop">
+        </div>
+        <div class="wf-copy">
+          <p class="eyebrow">Workflow 01</p>
+          <h2>Alternating split rows with flex-direction</h2>
+          <p>Flipping image and copy alignment uses <code>flex-direction: row-reverse</code> on desktop while keeping a natural heading-first order on mobile screens.</p>
+        </div>
+      </div>
+
+      <div class="workflow-row reverse">
+        <div class="wf-img">
+          <img src="assets/asset%2021.png" alt="Illustration of team members comparing interface layouts">
+        </div>
+        <div class="wf-copy">
+          <p class="eyebrow">Workflow 02</p>
+          <h2>Fluid images without clipping or overflow</h2>
+          <p>Every illustration uses <code>max-width: 100%; height: auto;</code> inside a flexible container with <code>min-width: 0</code> so nothing overflows 375px viewports.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="demo-cta" class="cta-band">
+      <div class="container cta-inner">
+        <div>
+          <h2>Try the interactive checklist</h2>
+          <p>Demo form only — prints a confirmation message locally without sending data anywhere.</p>
+        </div>
+        <form class="cta-form" id="cta-form">
+          <label for="cta-email" class="sr-only">Demo email</label>
+          <input id="cta-email" type="email" placeholder="you@example.com" required>
+          <button type="submit" class="nf-btn-primary">Preview Demo</button>
+        </form>
+        <p id="cta-msg" class="cta-msg" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="nf-footer">
+    <div class="container footer-row">
+      <p>Northstar Flow is a fictional practice brand built for CSS Lesson 12. Third-party company logos from the original raw asset folder were intentionally omitted.</p>
+      <div class="course-bar-links">
+        <a href="../11.%20flexbox/index.html">Prev: 11. Flexbox</a>
+        <a href="../../index.html">Course Hub</a>
+        <a href="../../learnjs/1.%20Introduction%20To%20Javascript/index.html">Start JS Track</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../lesson-nav.js"></script>
+  <script>
+    document.getElementById("cta-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = document.getElementById("cta-email").value.trim();
+      document.getElementById("cta-msg").textContent = "Demo confirmed for " + val + " — no email was sent or stored.";
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>

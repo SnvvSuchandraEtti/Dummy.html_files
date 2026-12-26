@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CSS Lesson 7: Pseudo-Classes & Pseudo-Elements — interactive demo and code example.">
+  <title>CSS 07: Pseudo-Classes & Pseudo-Elements — Web Dev Study Notebook</title>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body data-lesson-id="css-7">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../../index.html">
+        <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="6" fill="#1D4ED8"/>
+          <path d="M9 11L5.5 16L9 21" fill="none" stroke="#F7F6F2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M23 11L26.5 16L23 21" fill="none" stroke="#F7F6F2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M18.5 8.5L13.5 23.5" fill="none" stroke="#FDE68A" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <span>Course Hub <small>CSS Track · Lesson 7 of 12</small></span>
+      </a>
+      <div class="topbar-actions">
+        <button type="button" class="icon-btn" data-theme-toggle aria-pressed="false">Dark theme</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container lesson-main">
+    <section class="lesson-header">
+      <p class="lesson-kicker">CSS Foundations · Lesson 07</p>
+      <h1>Pseudo-Classes & Pseudo-Elements</h1>
+      <p>Style interactive states (:hover, :focus-visible, :checked, :nth-child) and decorative marks (::before, ::after) without extra markup.</p>
+      <div class="lesson-header-actions">
+        <button type="button" class="btn" data-mark-done aria-pressed="false">Mark complete</button>
+        <a class="btn" href="../../index.html">Back to Hub</a>
+      </div>
+    </section>
+
+    <section class="split-grid">
+      <div class="panel">
+        <h2>Key Concepts</h2>
+        <ul>
+          <li><code>:focus-visible</code> shows clear focus rings for keyboard navigation without noisy mouse outlines.</li>
+          <li><code>:nth-child(even)</code> helps style striped tables and alternating lists.</li>
+          <li><code>::before</code> and <code>::after</code> inject presentational accents; keep essential text in HTML.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h2>Code Example</h2>
+        <pre class="code-block"><code id="code-css-7">.demo-btn:hover { background: #1E40AF; }
+.demo-btn:focus-visible { outline: 2px solid #1D4ED8; outline-offset: 2px; }
+.zebra li:nth-child(even) { background: #EEF2FF; }
+.tag-note::before { content: "NOTE: "; font-weight: 700; }</code></pre>
+        <div class="runner-bar">
+          <button type="button" class="btn" data-copy-target="code-css-7">Copy CSS</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Live Interactive Demo</h2>
+      
+      <style>
+        .c7-list { list-style: none; display: grid; gap: 0.35rem; margin-top: 0.75rem; }
+        .c7-list li { padding: 0.45rem 0.75rem; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); }
+        .c7-list li:nth-child(even) { background: var(--accent-soft); color: var(--accent-ink); }
+        .c7-list li::before { content: counter(item) ". "; counter-increment: item; font-family: var(--font-mono); font-weight: 700; }
+        .c7-list { counter-reset: item; }
+        .c7-check:checked + span { text-decoration: line-through; color: var(--muted); }
+      </style>
+      <div class="demo-stage">
+        <div class="control-row">
+          <button type="button" class="btn btn-primary">Tab or hover over me</button>
+          <label><input type="checkbox" class="c7-check"> <span>Toggle :checked sibling selector</span></label>
+        </div>
+        <ol class="c7-list">
+          <li>First item (:nth-child(odd))</li>
+          <li>Second item (:nth-child(even))</li>
+          <li>Third item (CSS counter via ::before)</li>
+          <li>Fourth item (:nth-child(even))</li>
+        </ol>
+      </div>
+    </section>
+
+    <nav class="lesson-pager-bottom" aria-label="Lesson navigation">
+      <a class="btn" href="../6.%20backgrounds%20borders%20and%20shadows/index.html">Prev: 06. Backgrounds & Shadows</a>
+      <a class="btn" href="../../index.html">Course Hub</a>
+      <a class="btn btn-primary" href="../8.%20variables%20and%20media%20queries/index.html">Next: 08. Variables & Media</a>
+    </nav>
+  </main>
+
+  <script src="../../lesson-nav.js"></script>
+  
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CSS Lesson 9: CSS Grid & Transitions — interactive demo and code example.">
+  <title>CSS 09: CSS Grid & Transitions — Web Dev Study Notebook</title>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body data-lesson-id="css-9">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../../index.html">
+        <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="6" fill="#1D4ED8"/>
+          <path d="M9 11L5.5 16L9 21" fill="none" stroke="#F7F6F2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M23 11L26.5 16L23 21" fill="none" stroke="#F7F6F2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M18.5 8.5L13.5 23.5" fill="none" stroke="#FDE68A" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <span>Course Hub <small>CSS Track · Lesson 9 of 12</small></span>
+      </a>
+      <div class="topbar-actions">
+        <button type="button" class="icon-btn" data-theme-toggle aria-pressed="false">Dark theme</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container lesson-main">
+    <section class="lesson-header">
+      <p class="lesson-kicker">CSS Foundations · Lesson 09</p>
+      <h1>CSS Grid & Transitions</h1>
+      <p>Build two-dimensional layouts cleanly with repeat(), fr units, and gap, then pair subtle hover transitions that respect reduced motion.</p>
+      <div class="lesson-header-actions">
+        <button type="button" class="btn" data-mark-done aria-pressed="false">Mark complete</button>
+        <a class="btn" href="../../index.html">Back to Hub</a>
+      </div>
+    </section>
+
+    <section class="split-grid">
+      <div class="panel">
+        <h2>Key Concepts</h2>
+        <ul>
+          <li><code>grid-template-columns: repeat(auto-fit, minmax(220px, 1fr))</code> adapts without extra breakpoints.</li>
+          <li>Prefer animating <code>transform</code> and <code>opacity</code> for smooth performance.</li>
+          <li>Wrap transitions or disable hover lifts inside <code>@media (prefers-reduced-motion: reduce)</code>.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h2>Code Example</h2>
+        <pre class="code-block"><code id="code-css-9">.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.tile { transition: transform 0.18s ease; }
+.tile:hover { transform: translateY(-3px); }</code></pre>
+        <div class="runner-bar">
+          <button type="button" class="btn" data-copy-target="code-css-9">Copy CSS</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Live Interactive Demo</h2>
+      
+      <div class="control-row">
+        <label>Columns: <input type="range" id="c9-cols" min="1" max="4" value="3"> <span id="c9-cols-v">3</span></label>
+        <label>Gap: <input type="range" id="c9-gap" min="4" max="28" value="12"> <span id="c9-gap-v">12px</span></label>
+      </div>
+      <div class="demo-stage">
+        <div id="c9-grid" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;">
+          <div class="panel" style="padding:0.9rem;text-align:center;"><strong>01</strong></div>
+          <div class="panel" style="padding:0.9rem;text-align:center;"><strong>02</strong></div>
+          <div class="panel" style="padding:0.9rem;text-align:center;"><strong>03</strong></div>
+          <div class="panel" style="padding:0.9rem;text-align:center;"><strong>04</strong></div>
+          <div class="panel" style="padding:0.9rem;text-align:center;"><strong>05</strong></div>
+          <div class="panel" style="padding:0.9rem;text-align:center;"><strong>06</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="lesson-pager-bottom" aria-label="Lesson navigation">
+      <a class="btn" href="../8.%20variables%20and%20media%20queries/index.html">Prev: 08. Variables & Media</a>
+      <a class="btn" href="../../index.html">Course Hub</a>
+      <a class="btn btn-primary" href="../10.%20mini%20project%20signup/index.html">Next: 10. Signup Form</a>
+    </nav>
+  </main>
+
+  <script src="../../lesson-nav.js"></script>
+  <script>
+
+      const cols = document.getElementById("c9-cols");
+      const gap = document.getElementById("c9-gap");
+      const grid = document.getElementById("c9-grid");
+      function update() {
+        grid.style.gridTemplateColumns = "repeat(" + cols.value + ", minmax(0, 1fr))";
+        grid.style.gap = gap.value + "px";
+        document.getElementById("c9-cols-v").textContent = cols.value;
+        document.getElementById("c9-gap-v").textContent = gap.value + "px";
+      }
+      cols.addEventListener("input", update);
+      gap.addEventListener("input", update);
+      update();
+  </script>
+</body>
+</html>

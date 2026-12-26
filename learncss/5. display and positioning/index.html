@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CSS Lesson 5: Display & Positioning — interactive demo and code example.">
+  <title>CSS 05: Display & Positioning — Web Dev Study Notebook</title>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body data-lesson-id="css-5">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../../index.html">
+        <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="6" fill="#1D4ED8"/>
+          <path d="M9 11L5.5 16L9 21" fill="none" stroke="#F7F6F2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M23 11L26.5 16L23 21" fill="none" stroke="#F7F6F2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M18.5 8.5L13.5 23.5" fill="none" stroke="#FDE68A" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <span>Course Hub <small>CSS Track · Lesson 5 of 12</small></span>
+      </a>
+      <div class="topbar-actions">
+        <button type="button" class="icon-btn" data-theme-toggle aria-pressed="false">Dark theme</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container lesson-main">
+    <section class="lesson-header">
+      <p class="lesson-kicker">CSS Foundations · Lesson 05</p>
+      <h1>Display & Positioning</h1>
+      <p>Control flow with block, inline, and inline-block, and anchor overlays or headers using relative, absolute, and sticky positioning.</p>
+      <div class="lesson-header-actions">
+        <button type="button" class="btn" data-mark-done aria-pressed="false">Mark complete</button>
+        <a class="btn" href="../../index.html">Back to Hub</a>
+      </div>
+    </section>
+
+    <section class="split-grid">
+      <div class="panel">
+        <h2>Key Concepts</h2>
+        <ul>
+          <li><code>block</code> elements start on a new line and fill available width; <code>inline</code> flows within text and ignores width/height.</li>
+          <li><code>position: absolute</code> aligns against the nearest ancestor with <code>position: relative</code> (or non-static).</li>
+          <li><code>position: sticky</code> behaves like normal flow until crossing its scroll threshold.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h2>Code Example</h2>
+        <pre class="code-block"><code id="code-css-5">.card { position: relative; }
+.card-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}</code></pre>
+        <div class="runner-bar">
+          <button type="button" class="btn" data-copy-target="code-css-5">Copy CSS</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Live Interactive Demo</h2>
+      
+      <div class="control-row">
+        <label>Target display:
+          <select id="c5-disp">
+            <option value="inline-block">inline-block</option>
+            <option value="block">block</option>
+            <option value="inline">inline</option>
+          </select>
+        </label>
+        <label>Badge position:
+          <select id="c5-pos">
+            <option value="absolute">absolute (top-right)</option>
+            <option value="static">static (normal flow)</option>
+          </select>
+        </label>
+      </div>
+      <div class="demo-stage" style="position:relative;min-height:170px;">
+        <span id="c5-badge" style="top:10px;right:10px;background:#1D4ED8;color:#fff;padding:0.25rem 0.6rem;border-radius:4px;font-size:0.78rem;font-weight:700;">PINNED</span>
+        <div class="c5-item" style="background:#DBEAFE;color:#111827;padding:0.5rem 0.8rem;margin:0.35rem;border:1px solid #93C5FD;border-radius:6px;width:130px;">Box A</div>
+        <div class="c5-item" style="background:#DCFCE7;color:#111827;padding:0.5rem 0.8rem;margin:0.35rem;border:1px solid #86EFAC;border-radius:6px;width:130px;">Box B</div>
+        <div class="c5-item" style="background:#FEF3C7;color:#111827;padding:0.5rem 0.8rem;margin:0.35rem;border:1px solid #FCD34D;border-radius:6px;width:130px;">Box C</div>
+      </div>
+    </section>
+
+    <nav class="lesson-pager-bottom" aria-label="Lesson navigation">
+      <a class="btn" href="../4.%20box%20model/index.html">Prev: 04. Box Model</a>
+      <a class="btn" href="../../index.html">Course Hub</a>
+      <a class="btn btn-primary" href="../6.%20backgrounds%20borders%20and%20shadows/index.html">Next: 06. Backgrounds & Shadows</a>
+    </nav>
+  </main>
+
+  <script src="../../lesson-nav.js"></script>
+  <script>
+
+      const disp = document.getElementById("c5-disp");
+      const pos = document.getElementById("c5-pos");
+      const badge = document.getElementById("c5-badge");
+      const items = document.querySelectorAll(".c5-item");
+      function update() {
+        items.forEach(el => { el.style.display = disp.value; });
+        badge.style.position = pos.value;
+      }
+      disp.addEventListener("change", update);
+      pos.addEventListener("change", update);
+      update();
+  </script>
+</body>
+</html>
