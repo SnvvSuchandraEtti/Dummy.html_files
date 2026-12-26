@@ -2,52 +2,97 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>News App</title>
+    <meta name="description" content="Offline practice News App using clearly labeled demo articles instead of an exposed API key.">
+    <title>Lesson 15: News App (Demo Data) — Web Dev Field Guide</title>
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <header class="lesson-top-bar">
+        <a href="../../index.html" class="hub-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+            Course Hub
+        </a>
+        <div class="lesson-pager" aria-label="Lesson navigation">
+            <a href="../14.%20Mini%20Project%20-%20Accordian/index.html">Prev: 14. Accordion</a>
+            <span aria-hidden="true">|</span>
+            <a href="../16.%20Filters%20and%20Maps/index.html">Next: 16. Filters &amp; Maps</a>
+        </div>
+    </header>
 
-    <nav>
-        <div class="main-nav container flex">
-            <a href="#" onclick="reload()" class="company-logo">
-                <img src="./assets/logo.png" alt="company logo">
-            </a>
-            <div class="nav-links">
-                <ul class="flex">
-                    <li class="hover-link nav-item" id="ipl" onclick="onNavItemClick('ipl')">IPL</li>
-                    <li class="hover-link nav-item" id="finance" onclick="onNavItemClick('finance')">Finance</li>
-                    <li class="hover-link nav-item" id="politics" onclick="onNavItemClick('politics')">Politics</li>
-                </ul>
-            </div>
-            <div class="search-bar flex">
-                <input id="search-text" type="text" class="news-input" placeholder="e.g. Science">
-                <button id="search-button" class="search-button">Search</button>
-            </div>
+    <div class="demo-banner" role="status">
+        <strong>Demo data only:</strong> The hardcoded NewsAPI key from the original tutorial exercise was removed for security. Articles below are static offline sample items so this app works safely from a fresh clone. See <code>.env.example</code> for backend proxy guidance.
+    </div>
+
+    <nav class="news-nav" aria-label="News categories">
+        <div class="main-nav container">
+            <button type="button" class="brand-btn" id="brand-reset" aria-label="Reset to all demo articles">
+                <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+                    <rect width="32" height="32" rx="6" fill="#1D4ED8"/>
+                    <rect x="6" y="7" width="12" height="6" rx="1.5" fill="#F7F6F2"/>
+                    <rect x="6" y="16" width="20" height="3" rx="1" fill="#BFDBFE"/>
+                    <rect x="6" y="22" width="15" height="3" rx="1" fill="#BFDBFE"/>
+                    <circle cx="23.5" cy="10" r="2.5" fill="#F59E0B"/>
+                </svg>
+                <span>Demo Dispatch</span>
+            </button>
+
+            <ul class="nav-links" id="category-tabs">
+                <li><button type="button" class="nav-item active" data-category="all">All</button></li>
+                <li><button type="button" class="nav-item" data-category="tech">Tech</button></li>
+                <li><button type="button" class="nav-item" data-category="finance">Finance</button></li>
+                <li><button type="button" class="nav-item" data-category="science">Science</button></li>
+                <li><button type="button" class="nav-item" data-category="sports">Sports</button></li>
+            </ul>
+
+            <form class="search-bar" id="search-form" role="search">
+                <label for="search-text" class="sr-only">Search demo articles</label>
+                <input id="search-text" type="search" class="news-input" placeholder="Search headlines...">
+                <button id="search-button" type="submit" class="search-button">Search</button>
+            </form>
         </div>
     </nav>
-    
 
-    <main>
-        <div class="cards-container container flex" id="cards-container">
-            
+    <main class="container news-main">
+        <div class="results-meta">
+            <h1 id="feed-heading">All Demo Headlines</h1>
+            <p id="result-count" aria-live="polite"></p>
+        </div>
+
+        <div class="cards-container" id="cards-container"></div>
+        <div class="empty-state" id="empty-state" hidden>
+            <h2>No matching demo articles</h2>
+            <p>Try a broader keyword such as <code>CSS</code>, <code>solar</code>, <code>budget</code>, or clear the search filter.</p>
+            <button type="button" class="search-button" id="clear-filters">Show all articles</button>
         </div>
     </main>
 
-    <template id="template-news-card">
-        <div class="card">
-            <div class="card-header">
-                <img src="https://via.placeholder.com/400x200" alt="news-image" id="news-img">
-            </div>
-            <div class="card-content">
-                <h3 id="news-title">This is the Title</h3>
-                <h6 class="news-source" id="news-source">End Gadget 26/08/2023</h6>
-                <p class="news-desc" id="news-desc">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Recusandae saepe quis voluptatum quisquam vitae doloremque facilis molestias quae ratione cumque!</p>
-            </div>
+    <dialog class="article-dialog" id="article-dialog" aria-labelledby="dialog-title">
+        <div class="dialog-header">
+            <span class="dialog-cat" id="dialog-cat"></span>
+            <button type="button" class="dialog-close" id="dialog-close" aria-label="Close article preview">&times;</button>
         </div>
-    </template>
+        <div id="dialog-art" class="dialog-art"></div>
+        <div class="dialog-body">
+            <h2 id="dialog-title"></h2>
+            <p class="news-source" id="dialog-source"></p>
+            <p id="dialog-text"></p>
+            <p class="dialog-note">This is fictional sample content bundled locally for the JavaScript DOM &amp; templating exercise.</p>
+        </div>
+    </dialog>
+
+    <footer class="news-footer container">
+        <p>Practice exercise adapted from the Coding Shuttle / Anuj Kumar Sharma JavaScript tutorial series. Original tutorial layout credited; news data is 100% fictional offline demo content.</p>
+        <div class="lesson-pager">
+            <a href="../14.%20Mini%20Project%20-%20Accordian/index.html">Prev: 14. Accordion</a>
+            <span aria-hidden="true">|</span>
+            <a href="../../index.html">Course Hub</a>
+            <span aria-hidden="true">|</span>
+            <a href="../16.%20Filters%20and%20Maps/index.html">Next: 16. Filters &amp; Maps</a>
+        </div>
+    </footer>
 
     <script src="script.js"></script>
 </body>
-</html> 
+</html>

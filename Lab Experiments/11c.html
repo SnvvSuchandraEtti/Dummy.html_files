@@ -1,30 +1,38 @@
-<!DOCTYPE html> 
-<html> 
-<body> 
-<h2>JavaScript Getters and Setters</h2> 
-<p>Getters and setters allow you to get and set properties via methods.</p> 
-<p>This example uses a lang property to set the value of the language property.</p> 
-<p id="demo"></p> 
-<script> 
-// Create an object: const person = {   firstName: "Shiva",   lastName: "Dolly",   language: "NO",   set lang(value) {     this.language = value;  }}; // Set a property using set: 
-person.lang = "en"; 
-// Display data from the object: 
-document.getElementById("demo").innerHTML = person.language; 
-</script> 
-</body> 
-</html> 
-GETTER: 
-<!DOCTYPE html> 
-<html> 
-<body> 
-<h2>The JavaScript Getters and Also Setters</h2> 
-<p>Getters and setters allow you to get and set object and their properties via methods.</p> 
-<p>This example uses a lang property to get the value of the language in the property:</p> 
-<p id="demo"></p> 
-<script> 
-// Create an object: const person = {   firstName: "Shiva",   lastName: "Dolly",   language: "en",   get lang() {     return this.language; }}; 
-// Display data from the object using a getter: 
-document.getElementById("demo").innerHTML = person.lang; 
-</script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Getters and Setters</title>
+</head>
+<body>
+  <h2>JavaScript Getters and Setters</h2>
+  <p>Getters and setters let you read and update object properties through methods.</p>
+  <p id="setter-demo"></p>
+  <p id="getter-demo"></p>
+  <script>
+    // Setter example (names anonymized to demo values)
+    const learnerA = {
+      firstName: "Jordan",
+      lastName: "Taylor",
+      language: "NO",
+      set lang(value) {
+        this.language = value;
+      }
+    };
+    learnerA.lang = "en";
+    document.getElementById("setter-demo").textContent = "Setter updated language to: " + learnerA.language;
+
+    // Getter example
+    const learnerB = {
+      firstName: "Morgan",
+      lastName: "Lee",
+      language: "en",
+      get lang() {
+        return this.language;
+      }
+    };
+    document.getElementById("getter-demo").textContent = "Getter read language as: " + learnerB.lang;
+  </script>
 </body>
 </html>
