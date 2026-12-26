@@ -1,20 +1,103 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="This is my cool website">
-    <title>My Cool Website</title>
-    <meta property="og:image" content="https://www.w3schools.com/images/w3schools_logo_436_2.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Structured interactive hub for HTML, CSS, JavaScript lessons, college lab experiments, and starter practice pages.">
+  <title>Web Dev Study Notebook — HTML, CSS &amp; JavaScript</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <h1>This is a very big text</h1>
-    <h2>This is a demo text</h2>
-    <h3>This is a demo text</h3>
-    <h4>This is a demo text</h4>
-    <h5>This is a demo text</h5>
-    <h6>This is a demo text</h6>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html">
+        <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="6" fill="#1D4ED8"/>
+          <path d="M9 11L5.5 16L9 21" fill="none" stroke="#F7F6F2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M23 11L26.5 16L23 21" fill="none" stroke="#F7F6F2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M18.5 8.5L13.5 23.5" fill="none" stroke="#FDE68A" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <span>
+          Web Dev Study Notebook
+          <small>HTML · CSS · JavaScript</small>
+        </span>
+      </a>
+      <div class="topbar-actions">
+        <a class="nav-link" href="Lab%20Experiments/index.html">Lab Catalog (52)</a>
+        <a class="nav-link" href="learnjs/15.%20News%20App/index.html">News Demo</a>
+        <button type="button" class="icon-btn" data-theme-toggle aria-pressed="false">Dark theme</button>
+      </div>
+    </div>
+  </header>
 
-    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ut, ipsum. Lorem ipsum dolor sit amet consectetur adipisicing elit. Repellat accusantium delectus eum vero est voluptatum magnam dolor eaque qui. Omnis aliquid quos quae accusantium officiis repellendus, inventore vel quo fugiat rem earum illum voluptatibus libero eum aspernatur recusandae odio deserunt officia facere amet sint numquam similique tempora voluptates! Quas accusantium tenetur praesentium laboriosam sapiente dolor voluptatibus perspiciatis quasi dolore aut, blanditiis voluptas molestias totam et eius eaque, explicabo animi nihil impedit consequuntur. Quos incidunt voluptate, ratione ullam alias, fugiat esse et perferendis vitae tempora, animi deleniti doloribus sint sunt optio aliquid delectus tempore qui! Pariatur nesciunt veniam maxime minus reprehenderit.</p>
+  <main class="container">
+    <section class="hero" aria-labelledby="hero-title">
+      <span class="hero-eyebrow">Interactive Learning Series</span>
+      <h1 id="hero-title">Web Development Exercises, Reorganized</h1>
+      <p>
+        Every loose tutorial folder and lab experiment from this repository is indexed in one place:
+        a complete 12-part CSS sequence, 18 runnable JavaScript lessons with live on-page console output,
+        a 52-file college lab catalog, and starter HTML pages.
+      </p>
+
+      <div class="hero-stats" aria-label="Repository overview">
+        <div class="stat-card">
+          <div class="stat-num">12</div>
+          <div class="stat-label">CSS lessons (2–9 added, 12 rebuilt)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">18</div>
+          <div class="stat-label">Interactive JS lessons + live runner</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">52</div>
+          <div class="stat-label">College lab experiments indexed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">0</div>
+          <div class="stat-label">API keys or live student photo URLs</div>
+        </div>
+      </div>
+
+      <div class="progress-strip" aria-live="polite">
+        <span class="progress-label" id="progress-text">0 / 30 CSS &amp; JS lessons completed (0%)</span>
+        <div class="progress-bar-track" aria-hidden="true">
+          <div class="progress-bar-fill" id="progress-fill"></div>
+        </div>
+        <button type="button" class="btn" id="reset-progress">Reset progress</button>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="Filter and search exercises">
+      <div class="filter-tabs" role="tablist" aria-label="Course tracks">
+        <button type="button" class="filter-tab active" data-track="all">All Tracks</button>
+        <button type="button" class="filter-tab" data-track="css">CSS (12)</button>
+        <button type="button" class="filter-tab" data-track="js">JavaScript (18)</button>
+        <button type="button" class="filter-tab" data-track="labs">Lab Experiments</button>
+        <button type="button" class="filter-tab" data-track="pages">Starter Pages</button>
+      </div>
+      <label for="hub-search" class="sr-only">Search lessons</label>
+      <input type="search" id="hub-search" class="search-input" placeholder="Search lessons (press /)...">
+    </section>
+
+    <div id="tracks-root"></div>
+    <div id="empty-hub" class="empty-hub" hidden>
+      <p>No lessons matched your search. Clear the search box or switch back to <strong>All Tracks</strong>.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <p>
+        Practice repository. The original <code>learncss/</code>, <code>learnjs/</code>, and <code>mycoolwebsite/</code> exercises were adapted from
+        <a href="https://www.codingshuttle.com" target="_blank" rel="noopener noreferrer">Coding Shuttle</a> / Anuj Kumar Sharma tutorials (credit retained).
+      </p>
+      <p>All progress is saved locally in your browser via <code>localStorage</code>.</p>
+    </div>
+  </footer>
+
+  <script src="lesson-nav.js"></script>
+  <script src="hub.js"></script>
 </body>
 </html>
