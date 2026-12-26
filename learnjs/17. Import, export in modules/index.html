@@ -1,13 +1,90 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="JavaScript Lesson 17: ES Modules (import / export) — interactive runnable example and console output.">
+  <title>JS 17: ES Modules (import / export) — Web Dev Study Notebook</title>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="stylesheet" href="../../styles.css">
 </head>
-<body>
-    
-    <script type="module" src="script.js"></script>
+<body data-lesson-id="js-17">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../../index.html">
+        <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="6" fill="#1D4ED8"/>
+          <path d="M9 11L5.5 16L9 21" fill="none" stroke="#F7F6F2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M23 11L26.5 16L23 21" fill="none" stroke="#F7F6F2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M18.5 8.5L13.5 23.5" fill="none" stroke="#FDE68A" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <span>Course Hub <small>JS Track · Lesson 17 of 18</small></span>
+      </a>
+      <div class="topbar-actions">
+        <button type="button" class="icon-btn" data-theme-toggle aria-pressed="false">Dark theme</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container lesson-main">
+    <section class="lesson-header">
+      <p class="lesson-kicker">JavaScript Series · Lesson 17</p>
+      <h1>ES Modules (import / export)</h1>
+      <p>Split code into reusable files with named exports and a default export, loaded via <script type="module">.</p>
+      <div class="lesson-header-actions">
+        <button type="button" class="btn" data-mark-done aria-pressed="false">Mark complete</button>
+        <a class="btn" href="../../index.html">Back to Hub</a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Key Concepts</h2>
+      <ul>
+        <li>A file can have one <code>export default</code> plus any number of named exports.</li>
+        <li>In browsers, ES modules load cleanly over HTTP (<code>localhost</code>) — not always from <code>file://</code>.</li>
+        <li>The live module banner below imports directly from <code>./utility.js</code> in this folder.</li>
+      </ul>
+    </section>
+
+    <section class="panel"><h2>Interactive Preview</h2><div class="demo-stage"><p id="mod-live" style="font-family:var(--font-mono);font-size:0.88rem;">Loading real ./utility.js module...</p></div></section>
+
+    <section class="panel">
+      <h2>Runnable JavaScript Playground</h2>
+      <label for="js-editor" class="sr-only">Editable JavaScript example</label>
+      <textarea id="js-editor" class="code-editor" spellcheck="false"></textarea>
+      <div class="runner-bar">
+        <button type="button" class="btn btn-primary" id="js-run">Run Code</button>
+        <button type="button" class="btn" id="js-reset">Reset Example</button>
+        <button type="button" class="btn" data-copy-target="js-editor">Copy Code</button>
+      </div>
+      <div class="console-out" id="js-output" aria-live="polite" aria-label="Console output"></div>
+    </section>
+
+    <nav class="lesson-pager-bottom" aria-label="Lesson navigation">
+      <a class="btn" href="../16.%20Filters%20and%20Maps/index.html">Prev: 16. Filters & Maps</a>
+      <a class="btn" href="../../index.html">Course Hub</a>
+      <a class="btn btn-primary" href="../18.%20Error%20Handling/index.html">Next: 18. Error Handling</a>
+    </nav>
+  </main>
+
+  <script src="../../lesson-nav.js"></script>
+  
+  
+      <script type="module">
+        import add, { mul, STUDENTS_COUNT } from "./utility.js";
+        document.getElementById("mod-live").textContent =
+          "Live ES module import succeeded -> add(2,3,4)=" + add(2,3,4) +
+          ", mul(2,3,4)=" + mul(2,3,4) + ", STUDENTS_COUNT=" + STUDENTS_COUNT;
+      </script>
+  <script>
+    window.WebDevGuide.initJsRunner({
+      editorId: "js-editor",
+      outputId: "js-output",
+      runId: "js-run",
+      resetId: "js-reset",
+      initialCode: "// Mirror of ./utility.js exports (live import shown below)\nfunction add(a, b, c) { return a + b + c; }\nfunction mul(a, b, c) { return a * b * c; }\nconst STUDENTS_COUNT = 23;\n\nconsole.log(\"add(2, 3, 4) =\", add(2, 3, 4));\nconsole.log(\"mul(2, 3, 4) =\", mul(2, 3, 4));\nconsole.log(\"STUDENTS_COUNT =\", STUDENTS_COUNT);",
+      extraContext: null
+    });
+  </script>
 </body>
 </html>
