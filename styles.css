@@ -52,6 +52,10 @@
   padding: 0;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -179,8 +183,25 @@ summary:focus-visible {
   color: #FFFFFF;
 }
 
+[data-theme="dark"] .nav-link,
+[data-theme="dark"] .icon-btn,
+[data-theme="dark"] .btn {
+  background-color: #171E29;
+  color: #F3F4F6;
+  border-color: #3D4C63;
+}
+
+[data-theme="dark"] .nav-link:hover,
+[data-theme="dark"] .icon-btn:hover,
+[data-theme="dark"] .btn:hover {
+  background-color: #1E2735;
+  border-color: #60A5FA;
+}
+
 [data-theme="dark"] .nav-link.primary,
 [data-theme="dark"] .btn-primary {
+  background-color: #60A5FA;
+  border-color: #60A5FA;
   color: #0B0F16;
 }
 

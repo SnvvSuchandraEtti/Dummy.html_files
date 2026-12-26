@@ -30,7 +30,7 @@
     <section class="lesson-header">
       <p class="lesson-kicker">CSS Foundations · Lesson 01</p>
       <h1>Introduction to CSS</h1>
-      <p>Compare inline styles, internal <style> blocks, and external stylesheets, and see how cascade order resolves conflicts.</p>
+      <p>Compare inline styles, internal <code>&lt;style&gt;</code> blocks, and external stylesheets, and see how cascade order resolves conflicts.</p>
       <div class="lesson-header-actions">
         <button type="button" class="btn" data-mark-done aria-pressed="false">Mark complete</button>
         <a class="btn" href="../../index.html">Back to Hub</a>
@@ -97,7 +97,7 @@
         let bg = "#FFFFFF", col = "#111827", bdr = "#D6D3C9";
         if (ext.checked) { bg = "#DBEAFE"; col = "#1E3A8A"; bdr = "#1D4ED8"; winner = "External stylesheet rule (.card p)"; }
         if (intr.checked) { bg = "#FEF3C7"; col = "#78350F"; bdr = "#D97706"; winner = "Internal ID rule (#intro-note)"; }
-        if (inl.checked) { bg = "#DCFCE7"; col = "#14532D"; bdr = "#15803D"; winner = "Inline style="..." attribute (highest author priority)"; }
+        if (inl.checked) { bg = "#DCFCE7"; col = "#14532D"; bdr = "#15803D"; winner = 'Inline style="..." attribute (highest author priority)'; }
         target.style.background = bg;
         target.style.color = col;
         target.style.borderColor = bdr;
