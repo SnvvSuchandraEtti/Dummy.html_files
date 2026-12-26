@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CSS Lesson 8: CSS Variables & Media Queries — interactive demo and code example.">
+  <title>CSS 08: CSS Variables & Media Queries — Web Dev Study Notebook</title>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body data-lesson-id="css-8">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../../index.html">
+        <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="6" fill="#1D4ED8"/>
+          <path d="M9 11L5.5 16L9 21" fill="none" stroke="#F7F6F2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M23 11L26.5 16L23 21" fill="none" stroke="#F7F6F2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M18.5 8.5L13.5 23.5" fill="none" stroke="#FDE68A" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <span>Course Hub <small>CSS Track · Lesson 8 of 12</small></span>
+      </a>
+      <div class="topbar-actions">
+        <button type="button" class="icon-btn" data-theme-toggle aria-pressed="false">Dark theme</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container lesson-main">
+    <section class="lesson-header">
+      <p class="lesson-kicker">CSS Foundations · Lesson 08</p>
+      <h1>CSS Variables & Media Queries</h1>
+      <p>Centralize design tokens in :root custom properties so light/dark themes and responsive breakpoints stay clean and consistent.</p>
+      <div class="lesson-header-actions">
+        <button type="button" class="btn" data-mark-done aria-pressed="false">Mark complete</button>
+        <a class="btn" href="../../index.html">Back to Hub</a>
+      </div>
+    </section>
+
+    <section class="split-grid">
+      <div class="panel">
+        <h2>Key Concepts</h2>
+        <ul>
+          <li>Custom properties (<code>--accent</code>) update live at runtime through CSS rules or <code>setProperty</code>.</li>
+          <li>Prefer <code>@media (prefers-reduced-motion: reduce)</code> to honor user motion settings.</li>
+          <li>Test every layout across <code>375px</code>, <code>768px</code>, and <code>1440px</code> viewports.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h2>Code Example</h2>
+        <pre class="code-block"><code id="code-css-8">:root { --demo-accent: #1D4ED8; }
+@media (max-width: 768px) {
+  .layout { grid-template-columns: 1fr; }
+}</code></pre>
+        <div class="runner-bar">
+          <button type="button" class="btn" data-copy-target="code-css-8">Copy CSS</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Live Interactive Demo</h2>
+      
+      <div class="control-row">
+        <button type="button" class="btn" data-c8="#1D4ED8">Cobalt</button>
+        <button type="button" class="btn" data-c8="#0F766E">Teal</button>
+        <button type="button" class="btn" data-c8="#B45309">Amber</button>
+        <button type="button" class="btn" data-c8="#BE123C">Crimson</button>
+        <label>Simulated width:
+          <select id="c8-w">
+            <option value="100%">Desktop (multi-column)</option>
+            <option value="340px">Mobile 340px (stacked)</option>
+          </select>
+        </label>
+      </div>
+      <div class="demo-stage">
+        <div id="c8-frame" style="--demo-accent:#1D4ED8;max-width:100%;margin-inline:auto;transition:max-width 0.2s ease;">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:0.75rem;">
+            <div style="border-top:4px solid var(--demo-accent);background:var(--surface);padding:0.85rem;border-radius:6px;border-right:1px solid var(--border);border-bottom:1px solid var(--border);border-left:1px solid var(--border);"><strong>Token A</strong><p style="font-size:0.85rem;color:var(--muted);">Uses var(--demo-accent)</p></div>
+            <div style="border-top:4px solid var(--demo-accent);background:var(--surface);padding:0.85rem;border-radius:6px;border-right:1px solid var(--border);border-bottom:1px solid var(--border);border-left:1px solid var(--border);"><strong>Token B</strong><p style="font-size:0.85rem;color:var(--muted);">Reflows automatically</p></div>
+            <div style="border-top:4px solid var(--demo-accent);background:var(--surface);padding:0.85rem;border-radius:6px;border-right:1px solid var(--border);border-bottom:1px solid var(--border);border-left:1px solid var(--border);"><strong>Token C</strong><p style="font-size:0.85rem;color:var(--muted);">Zero duplicated hex codes</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="lesson-pager-bottom" aria-label="Lesson navigation">
+      <a class="btn" href="../7.%20pseudo%20classes%20and%20elements/index.html">Prev: 07. Pseudo-Classes</a>
+      <a class="btn" href="../../index.html">Course Hub</a>
+      <a class="btn btn-primary" href="../9.%20grid%20and%20transitions/index.html">Next: 09. Grid & Transitions</a>
+    </nav>
+  </main>
+
+  <script src="../../lesson-nav.js"></script>
+  <script>
+
+      const frame = document.getElementById("c8-frame");
+      document.querySelectorAll("[data-c8]").forEach(btn => {
+        btn.addEventListener("click", () => frame.style.setProperty("--demo-accent", btn.dataset.c8));
+      });
+      document.getElementById("c8-w").addEventListener("change", (e) => {
+        frame.style.maxWidth = e.target.value;
+      });
+  </script>
+</body>
+</html>

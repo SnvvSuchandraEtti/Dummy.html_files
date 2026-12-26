@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Searchable catalog of all 52 college HTML, JavaScript, and Node.js lab experiments.">
+  <title>Lab Experiments Catalog (52 Files) — Web Dev Study Notebook</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="6" fill="#1D4ED8"/>
+          <path d="M9 11L5.5 16L9 21" fill="none" stroke="#F7F6F2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M23 11L26.5 16L23 21" fill="none" stroke="#F7F6F2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M18.5 8.5L13.5 23.5" fill="none" stroke="#FDE68A" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <span>Course Hub <small>Lab Experiments · 52 Files</small></span>
+      </a>
+      <div class="topbar-actions">
+        <a class="nav-link" href="../index.html">All Tracks</a>
+        <button type="button" class="icon-btn" data-theme-toggle aria-pressed="false">Dark theme</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container lesson-main">
+    <section class="lesson-header">
+      <p class="lesson-kicker">College Archive · Original Files Preserved</p>
+      <h1>Lab Experiments Catalog</h1>
+      <p>
+        Browse all 52 standalone HTML, JavaScript, and Node.js lab files.
+        Student identifiers in <code>11a.html</code>, <code>11b.html</code>, <code>11c.html</code>, <code>11d.html</code>, and <code>OCTYPE.html</code> were anonymized to demo values.
+        Run <code>.js</code> Node exercises from a terminal with <code>node "Lab Experiments/main.js"</code>.
+      </p>
+    </section>
+
+    <section class="controls" aria-label="Filter lab experiments" style="padding-top:0;">
+      <div class="filter-tabs" id="lab-filters">
+        <button type="button" class="filter-tab active" data-cat="All">All (52)</button>
+        <button type="button" class="filter-tab" data-cat="HTML &amp; DOM">HTML &amp; DOM</button>
+        <button type="button" class="filter-tab" data-cat="Objects &amp; DOM">Objects &amp; DOM</button>
+        <button type="button" class="filter-tab" data-cat="Logic &amp; Loops">Logic &amp; Loops</button>
+        <button type="button" class="filter-tab" data-cat="Node.js">Node.js</button>
+        <button type="button" class="filter-tab" data-cat="Text Note">Text Note</button>
+      </div>
+      <label for="lab-search" class="sr-only">Search lab files</label>
+      <input type="search" id="lab-search" class="search-input" placeholder="Search filename or topic...">
+    </section>
+
+    <p id="lab-count" style="font-family:var(--font-mono);font-size:0.86rem;color:var(--muted);"></p>
+    <div id="lab-grid" class="card-grid"></div>
+    <div id="lab-empty" class="empty-hub" hidden>No matching lab files found.</div>
+  </main>
+
+  <script src="../lesson-nav.js"></script>
+  <script>
+    const LAB_FILES = [{"name":"1.html","bytes":1100,"cat":"Objects & DOM","desc":"Object Manipulation Example","href":"1.html"},{"name":"1a.html","bytes":219,"cat":"Objects & DOM","desc":"Javascript Math Objects","href":"1a.html"},{"name":"1b.html","bytes":270,"cat":"HTML & DOM","desc":"College web lab exercise","href":"1b.html"},{"name":"2a.html","bytes":654,"cat":"HTML & DOM","desc":"College web lab exercise","href":"2a.html"},{"name":"2b.html","bytes":490,"cat":"HTML & DOM","desc":"JavaScript Document Methods","href":"2b.html"},{"name":"3a.html","bytes":714,"cat":"Objects & DOM","desc":"MY TITLE","href":"3a.html"},{"name":"3b.html","bytes":1189,"cat":"Objects & DOM","desc":"The Document Object","href":"3b.html"},{"name":"4a.html","bytes":123,"cat":"HTML & DOM","desc":"College web lab exercise","href":"4a.html"},{"name":"4b.txt","bytes":128,"cat":"Text Note","desc":"Saved HTML snippet stored with a .txt extension","href":"4b.txt"},{"name":"4c.html","bytes":377,"cat":"HTML & DOM","desc":"College web lab exercise","href":"4c.html"},{"name":"4d.html","bytes":327,"cat":"HTML & DOM","desc":"College web lab exercise","href":"4d.html"},{"name":"4e.html","bytes":148,"cat":"HTML & DOM","desc":"College web lab exercise","href":"4e.html"},{"name":"5a.html","bytes":2139,"cat":"HTML & DOM","desc":"Different Ways to Display Output","href":"5a.html"},{"name":"5b.html","bytes":2106,"cat":"HTML & DOM","desc":"Document Form","href":"5b.html"},{"name":"5c.html","bytes":1584,"cat":"HTML & DOM","desc":"JavaScript Program","href":"5c.html"},{"name":"6a.html","bytes":1479,"cat":"HTML & DOM","desc":"Company Name","href":"6a.html"},{"name":"7a.html","bytes":2803,"cat":"Objects & DOM","desc":"Array Object Operations - Hogwarts Edition","href":"7a.html"},{"name":"8a.html","bytes":2377,"cat":"HTML & DOM","desc":"JavaScript Arrays Demo","href":"8a.html"},{"name":"9a.html","bytes":2673,"cat":"Logic & Loops","desc":"Number Printing Loops","href":"9a.html"},{"name":"9b.html","bytes":2994,"cat":"Objects & DOM","desc":"Object Looping","href":"9b.html"},{"name":"9c.html","bytes":1929,"cat":"Logic & Loops","desc":"Armstrong Number Checker","href":"9c.html"},{"name":"10a.html","bytes":2901,"cat":"Objects & DOM","desc":"Display Objects","href":"10a.html"},{"name":"10b.html","bytes":9578,"cat":"Objects & DOM","desc":"Car Information","href":"10b.html"},{"name":"11a.html","bytes":540,"cat":"Objects & DOM","desc":"javascript objects","href":"11a.html"},{"name":"11b.html","bytes":520,"cat":"Objects & DOM","desc":"JavaScript Objects","href":"11b.html"},{"name":"11c.html","bytes":1105,"cat":"Objects & DOM","desc":"JavaScript Getters and Setters","href":"11c.html"},{"name":"11d.html","bytes":885,"cat":"Objects & DOM","desc":"JavaScript Object Constructors","href":"11d.html"},{"name":"12a.html","bytes":2117,"cat":"HTML & DOM","desc":"Math Operations","href":"12a.html"},{"name":"12b.html","bytes":1035,"cat":"HTML & DOM","desc":"College web lab exercise","href":"12b.html"},{"name":"basic-node.js","bytes":310,"cat":"Node.js","desc":"Basic Node.js CLI script","href":"basic-node.js"},{"name":"checkbox.html","bytes":1597,"cat":"HTML & DOM","desc":"Cool Checkbox Example","href":"checkbox.html"},{"name":"checkbox1.html","bytes":1273,"cat":"HTML & DOM","desc":"Tick Checkboxes Upwards","href":"checkbox1.html"},{"name":"Date.html","bytes":1810,"cat":"HTML & DOM","desc":"To Display IST Date & Time","href":"Date.html"},{"name":"display obj.html","bytes":3477,"cat":"HTML & DOM","desc":"Display Entered Text","href":"display%20obj.html"},{"name":"hello world.html","bytes":1549,"cat":"HTML & DOM","desc":"Discover Your Lucky Number","href":"hello%20world.html"},{"name":"imagesdisplay.html","bytes":2631,"cat":"HTML & DOM","desc":"Local Image Slideshow","href":"imagesdisplay.html"},{"name":"incredecrenumbers.html","bytes":2708,"cat":"Logic & Loops","desc":"Increment and Decrement","href":"incredecrenumbers.html"},{"name":"internalledu.html","bytes":440,"cat":"HTML & DOM","desc":"Sample Experiment on the declaration","href":"internalledu.html"},{"name":"internalrojuchesam.html","bytes":643,"cat":"HTML & DOM","desc":"Sample Experiment on the declaration","href":"internalrojuchesam.html"},{"name":"main.js","bytes":126,"cat":"Node.js","desc":"Node.js module consumer example","href":"main.js"},{"name":"module.js","bytes":102,"cat":"Node.js","desc":"CommonJS module export example","href":"module.js"},{"name":"myform.html","bytes":3394,"cat":"HTML & DOM","desc":"Document Form","href":"myform.html"},{"name":"new 1.html","bytes":1837,"cat":"HTML & DOM","desc":"Variable Types and Differences","href":"new%201.html"},{"name":"new 2.html","bytes":1973,"cat":"Objects & DOM","desc":"Data Types in JavaScript","href":"new%202.html"},{"name":"new 3.html","bytes":2535,"cat":"HTML & DOM","desc":"JavaScript Pop-up Boxes Example","href":"new%203.html"},{"name":"new 4.html","bytes":2544,"cat":"HTML & DOM","desc":"User Information","href":"new%204.html"},{"name":"new 5.html","bytes":3350,"cat":"Objects & DOM","desc":"JavaScript Experiment 5","href":"new%205.html"},{"name":"newvoice.html","bytes":2640,"cat":"Objects & DOM","desc":"Text-to-Speech","href":"newvoice.html"},{"name":"nointernal new exp.html","bytes":449,"cat":"HTML & DOM","desc":"Sample Experiment on the declaration","href":"nointernal%20new%20exp.html"},{"name":"num conversion.html","bytes":2456,"cat":"Logic & Loops","desc":"Google Webinar Calculator","href":"num%20conversion.html"},{"name":"OCTYPE.html","bytes":4787,"cat":"HTML & DOM","desc":"Anonymized Demo Directory Grid (legacy college photo URLs removed)","href":"OCTYPE.html"},{"name":"string reversal.html","bytes":1943,"cat":"Logic & Loops","desc":"String Reversal","href":"string%20reversal.html"}];
+    let activeCat = "All";
+    let query = "";
+
+    function render() {
+      const q = query.trim().toLowerCase();
+      const filtered = LAB_FILES.filter(item => {
+        if (activeCat !== "All" && item.cat !== activeCat) return false;
+        if (!q) return true;
+        return item.name.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q) || item.cat.toLowerCase().includes(q);
+      });
+      document.getElementById("lab-count").textContent = "Showing " + filtered.length + " of " + LAB_FILES.length + " files";
+      document.getElementById("lab-empty").hidden = filtered.length > 0;
+      const grid = document.getElementById("lab-grid");
+      grid.innerHTML = "";
+      for (const item of filtered) {
+        const a = document.createElement("a");
+        a.className = "lesson-card";
+        a.href = item.href;
+        const top = document.createElement("div");
+        top.className = "lesson-card-top";
+        const cat = document.createElement("span");
+        cat.className = item.name === "OCTYPE.html" ? "badge new" : "badge";
+        cat.textContent = item.cat;
+        const sz = document.createElement("span");
+        sz.className = "badge";
+        sz.textContent = item.bytes + " B";
+        top.append(cat, sz);
+        const h3 = document.createElement("h3");
+        h3.textContent = item.name;
+        const p = document.createElement("p");
+        p.textContent = item.desc;
+        a.append(top, h3, p);
+        grid.appendChild(a);
+      }
+    }
+
+    document.querySelectorAll("#lab-filters .filter-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeCat = btn.dataset.cat;
+        document.querySelectorAll("#lab-filters .filter-tab").forEach(b => b.classList.toggle("active", b === btn));
+        render();
+      });
+    });
+    document.getElementById("lab-search").addEventListener("input", (e) => {
+      query = e.target.value;
+      render();
+    });
+    render();
+  </script>
+</body>
+</html>

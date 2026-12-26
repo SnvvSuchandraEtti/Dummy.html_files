@@ -1,0 +1,6 @@
+# Local environment files (never commit real API keys)
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db

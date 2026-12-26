@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CSS Lesson 6: Backgrounds, Borders & Shadows — interactive demo and code example.">
+  <title>CSS 06: Backgrounds, Borders & Shadows — Web Dev Study Notebook</title>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body data-lesson-id="css-6">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../../index.html">
+        <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="6" fill="#1D4ED8"/>
+          <path d="M9 11L5.5 16L9 21" fill="none" stroke="#F7F6F2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M23 11L26.5 16L23 21" fill="none" stroke="#F7F6F2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M18.5 8.5L13.5 23.5" fill="none" stroke="#FDE68A" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <span>Course Hub <small>CSS Track · Lesson 6 of 12</small></span>
+      </a>
+      <div class="topbar-actions">
+        <button type="button" class="icon-btn" data-theme-toggle aria-pressed="false">Dark theme</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container lesson-main">
+    <section class="lesson-header">
+      <p class="lesson-kicker">CSS Foundations · Lesson 06</p>
+      <h1>Backgrounds, Borders & Shadows</h1>
+      <p>Shape crisp cards and visual depth using subtle borders, restrained shadows, and predictable corner radii.</p>
+      <div class="lesson-header-actions">
+        <button type="button" class="btn" data-mark-done aria-pressed="false">Mark complete</button>
+        <a class="btn" href="../../index.html">Back to Hub</a>
+      </div>
+    </section>
+
+    <section class="split-grid">
+      <div class="panel">
+        <h2>Key Concepts</h2>
+        <ul>
+          <li>Pair a <code>1px solid</code> border with a low-opacity shadow so surfaces stay readable in both light and dark themes.</li>
+          <li>Prefer <code>outline</code> for focus rings because outlines never shift layout.</li>
+          <li>Consistent radius tokens (e.g. 6px controls, 10px panels) beat arbitrary values.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h2>Code Example</h2>
+        <pre class="code-block"><code id="code-css-6">.surface-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(17, 24, 39, 0.08);
+}</code></pre>
+        <div class="runner-bar">
+          <button type="button" class="btn" data-copy-target="code-css-6">Copy CSS</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Live Interactive Demo</h2>
+      
+      <div class="control-row">
+        <label>Radius: <input type="range" id="c6-rad" min="0" max="28" value="10"> <span id="c6-rad-v">10px</span></label>
+        <label>Elevation:
+          <select id="c6-elv">
+            <option value="none">Flat (border only)</option>
+            <option value="soft" selected>Soft shadow</option>
+            <option value="strong">Lifted dialog</option>
+          </select>
+        </label>
+      </div>
+      <div class="demo-stage" style="display:grid;place-items:center;padding:2rem;">
+        <div id="c6-card" style="background:var(--surface);border:1px solid var(--border);padding:1.25rem 1.75rem;max-width:340px;">
+          <h3 style="margin-bottom:0.35rem;">Surface Specimen</h3>
+          <p style="font-size:0.9rem;color:var(--muted);">Adjust border-radius and elevation to see how restraint keeps UI cards legible.</p>
+        </div>
+      </div>
+    </section>
+
+    <nav class="lesson-pager-bottom" aria-label="Lesson navigation">
+      <a class="btn" href="../5.%20display%20and%20positioning/index.html">Prev: 05. Display & Position</a>
+      <a class="btn" href="../../index.html">Course Hub</a>
+      <a class="btn btn-primary" href="../7.%20pseudo%20classes%20and%20elements/index.html">Next: 07. Pseudo-Classes</a>
+    </nav>
+  </main>
+
+  <script src="../../lesson-nav.js"></script>
+  <script>
+
+      const rad = document.getElementById("c6-rad");
+      const elv = document.getElementById("c6-elv");
+      const card = document.getElementById("c6-card");
+      const shadows = {
+        none: "none",
+        soft: "0 8px 20px rgba(17, 24, 39, 0.08)",
+        strong: "0 22px 44px rgba(17, 24, 39, 0.22)"
+      };
+      function update() {
+        card.style.borderRadius = rad.value + "px";
+        card.style.boxShadow = shadows[elv.value];
+        document.getElementById("c6-rad-v").textContent = rad.value + "px";
+      }
+      rad.addEventListener("input", update);
+      elv.addEventListener("change", update);
+      update();
+  </script>
+</body>
+</html>

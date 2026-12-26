@@ -1,24 +1,123 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Flexbox</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CSS Lesson 11: Flexbox Playground — interactive demo and code example.">
+  <title>CSS 11: Flexbox Playground — Web Dev Study Notebook</title>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="stylesheet" href="../../styles.css">
 </head>
-<body>
-
-    <div class="container">
-        <div class="box" id="box-1">box-1</div>
-        <div class="box" id="box-2">box-2</div>
-        <div class="box" id="box-3">box-3</div>
-        <div class="box" id="box-4">box-4</div>
-        <div class="box" id="box-5">box-5</div>
-        <div class="box" id="box-6">box-6</div>
-        <div class="box" id="box-7">box-7</div>
-        <div class="box" id="box-8">box-8</div>
+<body data-lesson-id="css-11">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../../index.html">
+        <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="6" fill="#1D4ED8"/>
+          <path d="M9 11L5.5 16L9 21" fill="none" stroke="#F7F6F2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M23 11L26.5 16L23 21" fill="none" stroke="#F7F6F2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M18.5 8.5L13.5 23.5" fill="none" stroke="#FDE68A" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <span>Course Hub <small>CSS Track · Lesson 11 of 12</small></span>
+      </a>
+      <div class="topbar-actions">
+        <button type="button" class="icon-btn" data-theme-toggle aria-pressed="false">Dark theme</button>
+      </div>
     </div>
-    
+  </header>
+
+  <main class="container lesson-main">
+    <section class="lesson-header">
+      <p class="lesson-kicker">CSS Foundations · Lesson 11</p>
+      <h1>Flexbox Playground</h1>
+      <p>One-dimensional layout along a main axis and cross axis. Adjust direction, wrap, justify-content, align-items, and gap live.</p>
+      <div class="lesson-header-actions">
+        <button type="button" class="btn" data-mark-done aria-pressed="false">Mark complete</button>
+        <a class="btn" href="../../index.html">Back to Hub</a>
+      </div>
+    </section>
+
+    <section class="split-grid">
+      <div class="panel">
+        <h2>Key Concepts</h2>
+        <ul>
+          <li><code>justify-content</code> distributes items along the main axis; <code>align-items</code> aligns on the cross axis.</li>
+          <li><code>flex-wrap: wrap</code> stops narrow mobile containers from overflowing horizontally.</li>
+          <li>Use <code>gap</code> instead of margin hacks between flex siblings.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h2>Code Example</h2>
+        <pre class="code-block"><code id="code-css-11">.container {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}</code></pre>
+        <div class="runner-bar">
+          <button type="button" class="btn" data-copy-target="code-css-11">Copy CSS</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Live Interactive Demo</h2>
+      
+      <div class="control-row">
+        <label>direction:
+          <select id="f-dir"><option>row</option><option>row-reverse</option><option>column</option></select>
+        </label>
+        <label>wrap:
+          <select id="f-wrap"><option>wrap</option><option>nowrap</option></select>
+        </label>
+        <label>justify:
+          <select id="f-just"><option>flex-start</option><option selected>center</option><option>space-between</option><option>space-around</option><option>flex-end</option></select>
+        </label>
+        <label>align:
+          <select id="f-align"><option>center</option><option>stretch</option><option>flex-start</option><option>flex-end</option></select>
+        </label>
+        <label>gap: <input type="range" id="f-gap" min="0" max="28" value="12"></label>
+      </div>
+      <div class="demo-stage" id="f-stage" style="display:flex;min-height:200px;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;">
+        <div class="panel" style="padding:0.75rem 1rem;min-width:74px;text-align:center;"><strong>box-1</strong></div>
+        <div class="panel" style="padding:0.75rem 1rem;min-width:74px;text-align:center;"><strong>box-2</strong></div>
+        <div class="panel" style="padding:1.2rem 1.25rem;min-width:110px;text-align:center;border-color:var(--accent);"><strong>box-3</strong></div>
+        <div class="panel" style="padding:0.75rem 1rem;min-width:74px;text-align:center;"><strong>box-4</strong></div>
+        <div class="panel" style="padding:0.75rem 1rem;min-width:74px;text-align:center;"><strong>box-5</strong></div>
+      </div>
+      <pre class="code-block" style="margin-top:0.75rem;"><code id="f-css"></code></pre>
+    </section>
+
+    <nav class="lesson-pager-bottom" aria-label="Lesson navigation">
+      <a class="btn" href="../10.%20mini%20project%20signup/index.html">Prev: 10. Signup Form</a>
+      <a class="btn" href="../../index.html">Course Hub</a>
+      <a class="btn btn-primary" href="../12.%20flex%20complete%20landing%20page/index.html">Next: 12. Northstar Flow</a>
+    </nav>
+  </main>
+
+  <script src="../../lesson-nav.js"></script>
+  <script>
+
+      const ids = ["f-dir", "f-wrap", "f-just", "f-align", "f-gap"];
+      const stage = document.getElementById("f-stage");
+      const out = document.getElementById("f-css");
+      function update() {
+        const d = document.getElementById("f-dir").value;
+        const w = document.getElementById("f-wrap").value;
+        const j = document.getElementById("f-just").value;
+        const a = document.getElementById("f-align").value;
+        const g = document.getElementById("f-gap").value + "px";
+        stage.style.flexDirection = d;
+        stage.style.flexWrap = w;
+        stage.style.justifyContent = j;
+        stage.style.alignItems = a;
+        stage.style.gap = g;
+        out.textContent = ".container {\n  display: flex;\n  flex-direction: " + d + ";\n  flex-wrap: " + w + ";\n  justify-content: " + j + ";\n  align-items: " + a + ";\n  gap: " + g + ";\n}";
+      }
+      ids.forEach(id => document.getElementById(id).addEventListener("input", update));
+      update();
+  </script>
 </body>
 </html>

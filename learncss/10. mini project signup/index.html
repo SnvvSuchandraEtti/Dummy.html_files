@@ -1,48 +1,170 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Signup</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Demo-only CSS signup and login form with live client-side validation and zero credential storage.">
+  <title>CSS 10: Demo Signup Form — Web Dev Study Notebook</title>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="style.css">
 </head>
-<body>
-
-    <div class="outer-box">
-        <div class="inner-box">
-            <header class="signup-header">
-                <h1>Signup</h1>
-                <p>It just takes 30 seconds</p>
-            </header>
-            <main class="signup-body">
-                <form action="#">
-                    <p>
-                        <label for="fullname">Full Name</label>
-                        <input type="text" id="fullname" placeholder="Anuj Kumar Sharma" required>
-                    </p>
-                    <p>
-                        <label for="email">Your Email</label>
-                        <input type="email" id="email" placeholder="anujbhaiyaofficial@gmail.com" required>
-                    </p>
-                    <p>
-                        <label for="password">Your New Password</label>
-                        <input type="password" id="password" placeholder="at least 8 characters" required>
-                    </p>
-                    <p>
-                        <input type="submit" id="submit" value="Create Account">
-                    </p>
-                </form>
-            </main>
-
-            <footer class="signup-footer">
-                <p>Already have an Account? <a href="#">Login</a> </p>
-            </footer>
-
-        </div>
-        <div class="circle c1"></div>
-        <div class="circle c2"></div>
+<body data-lesson-id="css-10">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../../index.html">
+        <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="6" fill="#1D4ED8"/>
+          <path d="M9 11L5.5 16L9 21" fill="none" stroke="#F7F6F2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M23 11L26.5 16L23 21" fill="none" stroke="#F7F6F2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M18.5 8.5L13.5 23.5" fill="none" stroke="#FDE68A" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <span>Course Hub <small>CSS Track · Lesson 10 of 12</small></span>
+      </a>
+      <div class="topbar-actions">
+        <button type="button" class="btn" data-mark-done aria-pressed="false">Mark complete</button>
+        <button type="button" class="icon-btn" data-theme-toggle aria-pressed="false">Dark theme</button>
+      </div>
     </div>
-    
+  </header>
+
+  <main class="container lesson-main">
+    <div class="notice-box" role="status">
+      <strong>Demo form only:</strong> Do not enter real passwords. This practice form validates inputs locally in your browser and never sends or stores credentials.
+    </div>
+
+    <div class="auth-shell">
+      <section class="auth-card" aria-labelledby="auth-heading">
+        <div class="mode-switch" role="tablist" aria-label="Form mode">
+          <button type="button" class="filter-tab active" data-mode="signup" role="tab" aria-selected="true">Create Account</button>
+          <button type="button" class="filter-tab" data-mode="login" role="tab" aria-selected="false">Demo Sign In</button>
+        </div>
+
+        <h1 id="auth-heading">Signup</h1>
+        <p class="auth-sub" id="auth-sub">Practice form layout, accessible labels, and validation states.</p>
+
+        <form id="demo-auth-form" novalidate>
+          <div class="field" id="name-field">
+            <label for="fullname">Full Name</label>
+            <input type="text" id="fullname" placeholder="Alex Rivera" autocomplete="off">
+            <p class="field-err" id="err-name"></p>
+          </div>
+          <div class="field">
+            <label for="email">Demo Email</label>
+            <input type="email" id="email" placeholder="you@example.com" autocomplete="off">
+            <p class="field-err" id="err-email"></p>
+          </div>
+          <div class="field">
+            <label for="password">Demo Password (min 8 chars)</label>
+            <div class="pw-row">
+              <input type="password" id="password" placeholder="At least 8 characters" autocomplete="off">
+              <button type="button" class="btn" id="toggle-pw">Show</button>
+            </div>
+            <div class="strength-track" aria-hidden="true"><div class="strength-fill" id="strength-fill"></div></div>
+            <p class="field-hint" id="strength-label">Strength: waiting for input</p>
+            <p class="field-err" id="err-pw"></p>
+          </div>
+          <button type="submit" class="btn btn-primary submit-btn" id="submit-btn">Validate Demo Signup</button>
+        </form>
+
+        <div class="auth-result" id="auth-result" hidden aria-live="polite">
+          <h2>Validation passed (demo only)</h2>
+          <p id="result-summary"></p>
+          <button type="button" class="btn" id="reset-form">Try again</button>
+        </div>
+      </section>
+    </div>
+
+    <nav class="lesson-pager-bottom" aria-label="Lesson navigation">
+      <a class="btn" href="../9.%20grid%20and%20transitions/index.html">Prev: 09. Grid &amp; Transitions</a>
+      <a class="btn" href="../../index.html">Course Hub</a>
+      <a class="btn btn-primary" href="../11.%20flexbox/index.html">Next: 11. Flexbox</a>
+    </nav>
+  </main>
+
+  <script src="../../lesson-nav.js"></script>
+  <script>
+    let mode = "signup";
+    const form = document.getElementById("demo-auth-form");
+    const nameField = document.getElementById("name-field");
+    const fullname = document.getElementById("fullname");
+    const email = document.getElementById("email");
+    const password = document.getElementById("password");
+    const result = document.getElementById("auth-result");
+    const fill = document.getElementById("strength-fill");
+    const sLabel = document.getElementById("strength-label");
+
+    function updateStrength() {
+      const val = password.value;
+      let score = 0;
+      if (val.length >= 8) score++;
+      if (/[A-Z]/.test(val)) score++;
+      if (/[0-9]/.test(val)) score++;
+      if (/[^A-Za-z0-9]/.test(val)) score++;
+      const labels = ["waiting for input", "weak", "fair", "good", "strong"];
+      const colors = ["transparent", "#DC2626", "#D97706", "#2563EB", "#15803D"];
+      const pct = val.length === 0 ? 0 : Math.max(20, score * 25);
+      fill.style.width = pct + "%";
+      fill.style.background = colors[score];
+      sLabel.textContent = "Strength: " + labels[score];
+    }
+
+    password.addEventListener("input", updateStrength);
+    document.getElementById("toggle-pw").addEventListener("click", (e) => {
+      const showing = password.type === "text";
+      password.type = showing ? "password" : "text";
+      e.target.textContent = showing ? "Show" : "Hide";
+    });
+
+    document.querySelectorAll("[data-mode]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        mode = btn.dataset.mode;
+        document.querySelectorAll("[data-mode]").forEach(b => {
+          b.classList.toggle("active", b === btn);
+          b.setAttribute("aria-selected", String(b === btn));
+        });
+        nameField.hidden = mode === "login";
+        document.getElementById("auth-heading").textContent = mode === "signup" ? "Signup" : "Demo Sign In";
+        document.getElementById("submit-btn").textContent = mode === "signup" ? "Validate Demo Signup" : "Validate Demo Sign In";
+        result.hidden = true;
+        form.hidden = false;
+      });
+    });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      let ok = true;
+      document.getElementById("err-name").textContent = "";
+      document.getElementById("err-email").textContent = "";
+      document.getElementById("err-pw").textContent = "";
+
+      if (mode === "signup" && fullname.value.trim().length < 2) {
+        document.getElementById("err-name").textContent = "Enter at least 2 characters.";
+        ok = false;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
+        document.getElementById("err-email").textContent = "Enter a valid sample email address.";
+        ok = false;
+      }
+      if (password.value.length < 8) {
+        document.getElementById("err-pw").textContent = "Use at least 8 demo characters.";
+        ok = false;
+      }
+      if (!ok) return;
+
+      form.hidden = true;
+      result.hidden = false;
+      document.getElementById("result-summary").textContent =
+        (mode === "signup" ? "Checked signup fields for " + fullname.value.trim() : "Checked sign-in fields") +
+        " (" + email.value.trim() + "). Nothing was sent or saved.";
+    });
+
+    document.getElementById("reset-form").addEventListener("click", () => {
+      form.reset();
+      updateStrength();
+      result.hidden = true;
+      form.hidden = false;
+    });
+  </script>
 </body>
 </html>

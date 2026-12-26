@@ -1,37 +1,110 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Blockchain Website</title>
-
-    
-
-    <style>
-        body {
-            background-color: red;
-        }
-        h1 {
-            color: whitesmoke;
-            background-color: blue;
-        }
-        p {
-            font-family: cursive;
-            background-color: gold;
-        }
-    </style>
-
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="shortcut icon" href="images/favicon.ico" type="image/x-icon">
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CSS Lesson 1: Introduction to CSS — interactive demo and code example.">
+  <title>CSS 01: Introduction to CSS — Web Dev Study Notebook</title>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="stylesheet" href="../../styles.css">
 </head>
-<body>
-    <h1>This is Where The Dreams Come True</h1>
-    <p>Unlock the True Potential of Blockchain with our cutting-edge Technology.</p>
-    <button>Get Started</button>
+<body data-lesson-id="css-1">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../../index.html">
+        <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="6" fill="#1D4ED8"/>
+          <path d="M9 11L5.5 16L9 21" fill="none" stroke="#F7F6F2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M23 11L26.5 16L23 21" fill="none" stroke="#F7F6F2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M18.5 8.5L13.5 23.5" fill="none" stroke="#FDE68A" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <span>Course Hub <small>CSS Track · Lesson 1 of 12</small></span>
+      </a>
+      <div class="topbar-actions">
+        <button type="button" class="icon-btn" data-theme-toggle aria-pressed="false">Dark theme</button>
+      </div>
+    </div>
+  </header>
 
-    <p style="background-color: white;">This is a Dummy paragraph</p>
+  <main class="container lesson-main">
+    <section class="lesson-header">
+      <p class="lesson-kicker">CSS Foundations · Lesson 01</p>
+      <h1>Introduction to CSS</h1>
+      <p>Compare inline styles, internal <code>&lt;style&gt;</code> blocks, and external stylesheets, and see how cascade order resolves conflicts.</p>
+      <div class="lesson-header-actions">
+        <button type="button" class="btn" data-mark-done aria-pressed="false">Mark complete</button>
+        <a class="btn" href="../../index.html">Back to Hub</a>
+      </div>
+    </section>
 
+    <section class="split-grid">
+      <div class="panel">
+        <h2>Key Concepts</h2>
+        <ul>
+          <li>External stylesheets (<code>&lt;link rel="stylesheet"&gt;</code>) scale best across multi-page sites.</li>
+          <li>Internal <code>&lt;style&gt;</code> blocks affect a single document; inline <code>style="..."</code> overrides both.</li>
+          <li>Browser defaults apply whenever author rules do not specify a property.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h2>Code Example</h2>
+        <pre class="code-block"><code id="code-css-1">/* External stylesheet rule */
+.sample-card p {
+  background: #FEF3C7;
+  color: #111827;
+  border-left: 4px solid #D97706;
+}
+
+/* Inline style wins over class &amp; element rules */
+/* &lt;p style="background:#DCFCE7"&gt;Inline wins&lt;/p&gt; */</code></pre>
+        <div class="runner-bar">
+          <button type="button" class="btn" data-copy-target="code-css-1">Copy CSS</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Live Interactive Demo</h2>
+      
+      <div class="control-row">
+        <label><input type="checkbox" id="c1-ext" checked> External class rule</label>
+        <label><input type="checkbox" id="c1-int"> Internal ID rule</label>
+        <label><input type="checkbox" id="c1-inl"> Inline style attribute</label>
+      </div>
+      <div class="demo-stage">
+        <p id="c1-target" style="padding:1rem;border-radius:8px;border:1px solid var(--border);font-weight:600;">Watch which CSS layer wins on this paragraph.</p>
+        <p id="c1-readout" style="margin-top:0.65rem;font-family:var(--font-mono);font-size:0.86rem;color:var(--muted);"></p>
+      </div>
+    </section>
+
+    <nav class="lesson-pager-bottom" aria-label="Lesson navigation">
+      <a class="btn" href="../../index.html">Home: Course Hub</a>
+      <a class="btn" href="../../index.html">Course Hub</a>
+      <a class="btn btn-primary" href="../2.%20selectors%20and%20specificity/index.html">Next: 02. Selectors</a>
+    </nav>
+  </main>
+
+  <script src="../../lesson-nav.js"></script>
+  <script>
+
+      const target = document.getElementById("c1-target");
+      const readout = document.getElementById("c1-readout");
+      const ext = document.getElementById("c1-ext");
+      const intr = document.getElementById("c1-int");
+      const inl = document.getElementById("c1-inl");
+      function update() {
+        let winner = "Browser / page default";
+        let bg = "#FFFFFF", col = "#111827", bdr = "#D6D3C9";
+        if (ext.checked) { bg = "#DBEAFE"; col = "#1E3A8A"; bdr = "#1D4ED8"; winner = "External stylesheet rule (.card p)"; }
+        if (intr.checked) { bg = "#FEF3C7"; col = "#78350F"; bdr = "#D97706"; winner = "Internal ID rule (#intro-note)"; }
+        if (inl.checked) { bg = "#DCFCE7"; col = "#14532D"; bdr = "#15803D"; winner = 'Inline style="..." attribute (highest author priority)'; }
+        target.style.background = bg;
+        target.style.color = col;
+        target.style.borderColor = bdr;
+        readout.textContent = "Winning layer: " + winner;
+      }
+      [ext, intr, inl].forEach(el => el.addEventListener("change", update));
+      update();
+  </script>
 </body>
 </html>
