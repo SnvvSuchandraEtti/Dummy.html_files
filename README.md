@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="screenshots/hero-banner.svg" alt="Web Dev Study Notebook" width="100%" />
+</p>
+
 # Web Dev Study Notebook (`Dummy.html_files`)
 
 **Type:** Learning series — HTML, CSS, JavaScript, and college lab experiments
